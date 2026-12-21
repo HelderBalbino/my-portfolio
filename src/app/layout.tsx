@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Calistoga } from 'next/font/google';
+import { connection } from 'next/server';
 import './globals.css';
 import { twMerge } from 'tailwind-merge';
 
@@ -31,11 +32,14 @@ export const metadata: Metadata = {
 	twitter: { card: 'summary', title, description },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	// Render per request, so each page gets its own security nonce (src/proxy.ts)
+	await connection();
+
 	return (
 		<html lang='en-GB' data-scroll-behavior='smooth'>
 			<body
