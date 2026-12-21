@@ -1,4 +1,6 @@
-# Checks weekly for package updates and opens a pull request for each group.
+# Checks weekly for package updates. Minor and patch updates arrive together in
+# one pull request. Major versions are skipped, because they can break the site
+# and need planning. Security updates still come through.
 version: 2
 updates:
     - package-ecosystem: npm
@@ -10,3 +12,7 @@ updates:
               update-types:
                   - minor
                   - patch
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
