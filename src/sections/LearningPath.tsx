@@ -15,8 +15,8 @@ export const LearningPathSection = () => {
 				<SectionHeader
 					id='learning-title'
 					eyebrow='Learning path'
-					title='What I’m studying'
-					description='The certifications I’m working towards, from IT support basics through to networking, security and cloud.'
+					title='What I’ve studied and what’s next'
+					description='From IT support foundations through to networking, security and cloud.'
 				/>
 				<ul className='mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3'>
 					{courses.map((course) => (
@@ -26,7 +26,13 @@ export const LearningPathSection = () => {
 									<p className='text-sm font-semibold text-emerald-300'>
 										{course.vendor}
 									</p>
-									<StatusPill status={course.status} />
+									<StatusPill
+										status={
+											course.certified
+												? 'certified'
+												: course.status
+										}
+									/>
 								</div>
 								<h3 className='mt-3 font-serif text-2xl'>
 									{course.title}
@@ -34,13 +40,33 @@ export const LearningPathSection = () => {
 								<p className='mt-1 text-sm text-white/70'>
 									Exam {course.examCode}
 								</p>
+								{course.provider && (
+									<p className='mt-3 text-sm text-white/80'>
+										<span className='font-semibold'>
+											{course.provider}
+										</span>
+										<span className='block text-white/70'>
+											{course.status === 'completed'
+												? ''
+												: 'Course includes '}
+											{course.courseContent}
+										</span>
+									</p>
+								)}
 								<ul className='mt-5 space-y-3 border-t border-white/10 pt-5'>
 									{course.topics.map((topic) => (
 										<li
 											key={topic}
 											className='flex gap-2 text-sm text-white/80'
 										>
-											<CheckCircleIcon className='size-5 shrink-0 text-emerald-300' />
+											{course.status === 'completed' ? (
+												<CheckCircleIcon className='size-5 shrink-0 text-emerald-300' />
+											) : (
+												<span
+													aria-hidden='true'
+													className='mx-1.5 mt-1.5 size-2 shrink-0 rounded-full bg-sky-400/60'
+												/>
+											)}
 											{topic}
 										</li>
 									))}

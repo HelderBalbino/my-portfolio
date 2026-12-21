@@ -196,8 +196,9 @@ export const HeroSection = () => {
 					</h1>
 					<p className='mx-auto mt-5 max-w-lg text-white/70 md:text-lg'>
 						I trained as a web developer with TechNative Digital in
-						2025. Now I’m on a Cyber Security Traineeship, learning
-						how to support people and keep their systems safe.
+						2025. Now I’m on a Cyber Security Traineeship: I’ve
+						completed the CompTIA Tech+ course and I’m studying for
+						A+.
 					</p>
 				</div>
 				<div className='mt-8 flex flex-col items-center justify-center gap-4 md:flex-row'>

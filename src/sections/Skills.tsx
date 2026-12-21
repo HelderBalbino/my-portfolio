@@ -1,6 +1,5 @@
 import { Card } from '@/components/card';
 import {
-	CloudIcon,
 	HeadsetIcon,
 	MonitorIcon,
 	NetworkIcon,
@@ -8,48 +7,51 @@ import {
 	WrenchIcon,
 } from '@/components/icons';
 import { SectionHeader } from '@/components/SectionHeader';
+import { StatusPill } from '@/components/StatusPill';
 
-const skillGroups = [
+// Covered in the completed Tech+ course.
+const learnedSkills = [
 	{
-		title: 'Service desk',
+		title: 'IT support',
 		Icon: HeadsetIcon,
 		skills: [
-			'Troubleshooting method',
-			'Ticketing and SLAs',
-			'Customer communication',
-			'Remote support',
+			'Troubleshooting methodology',
+			'Hardware and infrastructure',
+			'Operating system basics',
 		],
-	},
-	{
-		title: 'Operating systems',
-		Icon: MonitorIcon,
-		skills: ['Windows', 'macOS', 'Linux basics'],
 	},
 	{
 		title: 'Networking',
 		Icon: NetworkIcon,
-		skills: ['TCP/IP', 'DNS and DHCP', 'VLANs', 'Wi-Fi'],
+		skills: ['Networking fundamentals', 'Securing networks'],
 	},
 	{
 		title: 'Security',
 		Icon: ShieldIcon,
+		skills: ['Common threats', 'Securing devices', 'Encryption basics'],
+	},
+	{
+		title: 'Software and data',
+		Icon: MonitorIcon,
 		skills: [
-			'Phishing awareness',
-			'Multi-factor authentication',
-			'Least privilege',
-			'Patching',
+			'Browser setup and security',
+			'Version control',
+			'Database fundamentals',
 		],
 	},
-	{
-		title: 'Cloud',
-		Icon: CloudIcon,
-		skills: ['Microsoft Azure', 'Microsoft 365', 'Entra ID'],
-	},
-	{
-		title: 'Tools',
-		Icon: WrenchIcon,
-		skills: ['Git and GitHub', 'VS Code', 'Packet Tracer', 'Wireshark'],
-	},
+];
+
+// Part of the A+ course. Move a skill up to learnedSkills once you know it.
+const learningNow = [
+	'Ticketing systems',
+	'DNS and DHCP',
+	'Windows tools and command line',
+	'NTFS and share permissions',
+	'Malware removal process',
+	'Remote access',
+	'Change management',
+	'Backup and recovery',
+	'Communication and professionalism',
 ];
 
 export const SkillsSection = () => {
@@ -64,10 +66,10 @@ export const SkillsSection = () => {
 					id='skills-title'
 					eyebrow='Skills'
 					title='Skills I’m building'
-					description='The areas I’m developing through my traineeship and labs.'
+					description='What I covered in my completed CompTIA Tech+ course, and what I’m learning now for A+.'
 				/>
-				<ul className='mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3'>
-					{skillGroups.map(({ title, Icon, skills }) => (
+				<ul className='mt-12 grid gap-6 md:mt-16 md:grid-cols-2'>
+					{learnedSkills.map(({ title, Icon, skills }) => (
 						<li key={title}>
 							<Card className='h-full'>
 								<div className='flex items-center gap-3'>
@@ -76,21 +78,35 @@ export const SkillsSection = () => {
 										{title}
 									</h3>
 								</div>
-								<ul className='mt-5 flex flex-wrap gap-2'>
-									{skills.map((skill) => (
-										<li
-											key={skill}
-											className='rounded-lg bg-white/5 px-3 py-1 text-sm text-white/80'
-										>
-											{skill}
-										</li>
-									))}
-								</ul>
+								<SkillList skills={skills} />
 							</Card>
 						</li>
 					))}
 				</ul>
+				<Card className='mt-6'>
+					<div className='flex flex-wrap items-center gap-3'>
+						<WrenchIcon className='size-7 text-sky-300' />
+						<h3 className='font-serif text-xl'>
+							Learning now for A+
+						</h3>
+						<StatusPill status='in-progress' />
+					</div>
+					<SkillList skills={learningNow} />
+				</Card>
 			</div>
 		</section>
 	);
 };
+
+const SkillList = ({ skills }: { skills: string[] }) => (
+	<ul className='mt-5 flex flex-wrap gap-2'>
+		{skills.map((skill) => (
+			<li
+				key={skill}
+				className='rounded-lg bg-white/5 px-3 py-1 text-sm text-white/80'
+			>
+				{skill}
+			</li>
+		))}
+	</ul>
+);

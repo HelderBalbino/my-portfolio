@@ -31,10 +31,11 @@ export const AboutSection = () => {
 								a team.
 							</p>
 							<p>
-								Now I’m on a Cyber Security Traineeship,
-								studying IT support, networking, security and
-								cloud. My next step is a first service desk
-								role.
+								Now I’m on a Cyber Security Traineeship. I’ve
+								finished the CompTIA Tech+ course and I’m
+								studying for A+, with networking, security and
+								cloud to follow. My next step is a first service
+								desk role.
 							</p>
 						</div>
 					</Card>

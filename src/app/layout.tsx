@@ -14,7 +14,7 @@ const calistoga = Calistoga({
 
 const title = 'Helder Balbino | Aspiring Service Desk Technician';
 const description =
-	'Helder Balbino is a Cyber Security Trainee studying CompTIA, Cisco and Microsoft certifications, and is open to service desk and IT support roles.';
+	'Helder Balbino is a Cyber Security Trainee studying CompTIA A+, and is open to service desk and IT support roles.';
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://www.helderbalbino.com'),

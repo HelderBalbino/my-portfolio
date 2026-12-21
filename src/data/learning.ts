@@ -1,10 +1,14 @@
 // Edit this file to update your courses and labs.
 //
-// Passed an exam?   Change status: 'in-progress'  ->  status: 'passed'
-// Finished a lab?   Change status: 'planned'      ->  status: 'done'
+// Started a course?   Change status: 'up-next'      ->  status: 'in-progress'
+// Finished a course?  Change status: 'in-progress'  ->  status: 'completed'
+// Finished some labs? Change that lab group's status the same way.
+// Passed the exam?    Change certified: false       ->  certified: true
+//
+// These are separate on purpose: finishing a course is not the same as
+// passing the exam, and recruiters may check.
 
-export type CourseStatus = 'in-progress' | 'passed';
-export type LabStatus = 'planned' | 'in-progress' | 'done';
+export type CourseStatus = 'up-next' | 'in-progress' | 'completed';
 
 export type Course = {
 	vendor: string;
@@ -12,15 +16,17 @@ export type Course = {
 	examCode: string;
 	topics: string[];
 	status: CourseStatus;
+	/** Only true once the official exam has been passed. */
+	certified: boolean;
+	/** Who ran the course, and what it included. */
+	provider?: string;
+	courseContent?: string;
 };
 
-export type Lab = {
+export type LabGroup = {
 	title: string;
-	description: string;
-	skills: string[];
-	status: LabStatus;
-	/** Optional link to a write-up, for example a GitHub repo. */
-	link?: string;
+	status: 'in-progress' | 'completed';
+	labs: string[];
 };
 
 export const courses: Course[] = [
@@ -29,22 +35,28 @@ export const courses: Course[] = [
 		title: 'Tech+',
 		examCode: 'FC0-U71',
 		topics: [
-			'IT concepts and terminology',
-			'Hardware and infrastructure',
-			'Security basics',
+			'IT concepts and troubleshooting',
+			'Infrastructure and networking',
+			'Security, data and software basics',
 		],
-		status: 'in-progress',
+		status: 'completed',
+		certified: false,
+		provider: 'IT CareerSwitch',
+		courseContent: '10 modules, 51 lessons',
 	},
 	{
 		vendor: 'CompTIA',
 		title: 'A+',
 		examCode: '220-1201 & 220-1202',
 		topics: [
-			'Hardware and mobile devices',
-			'Operating systems',
-			'Software troubleshooting',
+			'Hardware, mobile devices and networking',
+			'Windows, macOS and Linux',
+			'Security and operational procedures',
 		],
 		status: 'in-progress',
+		certified: false,
+		provider: 'IT CareerSwitch',
+		courseContent: '7 modules, 96 lessons, 15 labs',
 	},
 	{
 		vendor: 'CompTIA',
@@ -55,7 +67,8 @@ export const courses: Course[] = [
 			'Switching, routing and wireless',
 			'Network troubleshooting',
 		],
-		status: 'in-progress',
+		status: 'up-next',
+		certified: false,
 	},
 	{
 		vendor: 'CompTIA',
@@ -66,7 +79,8 @@ export const courses: Course[] = [
 			'Security architecture',
 			'Security operations',
 		],
-		status: 'in-progress',
+		status: 'up-next',
+		certified: false,
 	},
 	{
 		vendor: 'Cisco',
@@ -77,7 +91,8 @@ export const courses: Course[] = [
 			'IP connectivity and routing',
 			'Security fundamentals',
 		],
-		status: 'in-progress',
+		status: 'up-next',
+		certified: false,
 	},
 	{
 		vendor: 'Microsoft',
@@ -88,51 +103,58 @@ export const courses: Course[] = [
 			'Azure architecture and services',
 			'Management and governance',
 		],
-		status: 'in-progress',
+		status: 'up-next',
+		certified: false,
 	},
 ];
 
-export const labs: Lab[] = [
+// The 15 hands-on labs in the A+ course.
+export const courseLabs: LabGroup[] = [
 	{
-		title: 'Helpdesk with Active Directory',
-		description:
-			'Set up a Windows domain, create users and groups, then handle common requests such as password resets and locked accounts.',
-		skills: ['Active Directory', 'User accounts', 'Group Policy'],
-		status: 'planned',
+		title: 'Networking',
+		status: 'in-progress',
+		labs: [
+			'Working with DNS and DHCP',
+			'Configuring networking in Windows',
+			'Working with networking commands',
+		],
 	},
 	{
-		title: 'Ticket workflow in osTicket',
-		description:
-			'Log, prioritise, escalate and close support tickets, with clear notes and response-time targets.',
-		skills: ['Ticketing', 'SLAs', 'Documentation'],
-		status: 'planned',
+		title: 'Windows administration',
+		status: 'in-progress',
+		labs: [
+			'Working with storage partitions',
+			'Windows Task Manager',
+			'MMC snap-ins',
+			'Microsoft Command Prompt',
+			'Windows power options',
+			'File Explorer',
+		],
 	},
 	{
-		title: 'Windows 11 install and troubleshooting',
-		description:
-			'Install Windows 11 from scratch, then break and repair it: drivers, startup problems and slow performance.',
-		skills: ['Windows 11', 'Drivers', 'Recovery tools'],
-		status: 'planned',
+		title: 'macOS, virtualisation and cloud',
+		status: 'in-progress',
+		labs: [
+			'macOS features and tools',
+			'Working with virtual machines',
+			'Working with the cloud',
+		],
 	},
 	{
-		title: 'Small office network',
-		description:
-			'Design an office network in Cisco Packet Tracer with separate VLANs and automatic IP addresses.',
-		skills: ['Packet Tracer', 'VLANs', 'DHCP'],
-		status: 'planned',
+		title: 'Security',
+		status: 'in-progress',
+		labs: [
+			'Windows Firewall and antivirus',
+			'NTFS and share permissions',
+			'Security vulnerabilities',
+		],
 	},
-	{
-		title: 'Reading traffic with Wireshark',
-		description:
-			'Capture network traffic, follow a DNS lookup and a TCP connection, and see why unencrypted traffic is a risk.',
-		skills: ['Wireshark', 'DNS', 'TCP/IP'],
-		status: 'planned',
-	},
-	{
-		title: 'Locked-down virtual machine in Azure',
-		description:
-			'Create a virtual machine in Azure and use network security groups to allow only the traffic it needs.',
-		skills: ['Azure', 'Virtual machines', 'Firewall rules'],
-		status: 'planned',
-	},
+];
+
+export const nextLabs: string[] = [
+	'Active Directory helpdesk',
+	'osTicket ticket workflow',
+	'Packet Tracer office network',
+	'Wireshark traffic analysis',
+	'Azure virtual machine security',
 ];
