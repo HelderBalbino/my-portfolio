@@ -1,23 +1,31 @@
 import { AboutSection } from '@/sections/About';
 import { ContactSection } from '@/sections/Contact';
+import { Footer } from '@/sections/Footer';
 import { Header } from '@/sections/Header';
 import { HeroSection } from '@/sections/Hero';
+import { LabsSection } from '@/sections/Labs';
+import { LearningPathSection } from '@/sections/LearningPath';
 import { ProjectsSection } from '@/sections/Projects';
+import { SkillsSection } from '@/sections/Skills';
 import { TapeSection } from '@/sections/Tape';
 import { TestimonialsSection } from '@/sections/Testimonials';
-import { Footer } from '../sections/Footer';
 
 export default function Home() {
 	return (
-		<div>
+		<>
 			<Header />
-			<HeroSection />
-			<ProjectsSection />
-			<TapeSection />
-			<TestimonialsSection />
-			<AboutSection />
-			<ContactSection />
+			<main id='main' tabIndex={-1} className='outline-none'>
+				<HeroSection />
+				<LearningPathSection />
+				<LabsSection />
+				<SkillsSection />
+				<TapeSection />
+				<ProjectsSection />
+				<TestimonialsSection />
+				<AboutSection />
+				<ContactSection />
+			</main>
 			<Footer />
-		</div>
+		</>
 	);
 }

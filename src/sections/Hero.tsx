@@ -1,182 +1,165 @@
-import { ArrowDownIcon as ArrowDown } from '@/components/icons';
-import { SparkleIcon } from '@/components/icons';
-import { StarIcon } from '@/components/icons';
 import grainImage from '@/assets/images/grain.jpg';
 import memojiImage from '@/assets/images/memoji-computer.png';
-import redPlanet from '@/assets/images/redPlanet.png';
-import saturnIcon from '@/assets/images/saturn.png';
-import venus from '@/assets/images/venus.png';
 import { HeroOrbit } from '@/components/HeroOrbit';
+import {
+	ArrowDownIcon,
+	CloudIcon,
+	LockIcon,
+	NetworkIcon,
+	ShieldIcon,
+	SparkleIcon,
+	StarIcon,
+	TerminalIcon,
+} from '@/components/icons';
 import Image from 'next/image';
+import type { ReactNode } from 'react';
+
+type OrbitItem = {
+	size: number;
+	rotation: number;
+	duration: string;
+	spin?: boolean;
+	content: ReactNode;
+};
+
+const badge =
+	'flex size-12 items-center justify-center rounded-2xl border border-emerald-300/30 bg-gray-900 text-emerald-300';
+const dot = 'animate-ping-star rounded-full bg-emerald-300/20';
+
+const orbitItems: OrbitItem[] = [
+	// Security icons
+	{
+		size: 640,
+		rotation: -14,
+		duration: '70s',
+		content: (
+			<div className={badge}>
+				<ShieldIcon className='size-7' />
+			</div>
+		),
+	},
+	{
+		size: 640,
+		rotation: 160,
+		duration: '70s',
+		content: (
+			<div className={badge}>
+				<LockIcon className='size-7' />
+			</div>
+		),
+	},
+	{
+		size: 820,
+		rotation: 80,
+		duration: '110s',
+		content: (
+			<div className={badge}>
+				<TerminalIcon className='size-7' />
+			</div>
+		),
+	},
+	{
+		size: 820,
+		rotation: -100,
+		duration: '110s',
+		content: (
+			<div className={badge}>
+				<NetworkIcon className='size-7' />
+			</div>
+		),
+	},
+	{
+		size: 960,
+		rotation: 20,
+		duration: '160s',
+		content: (
+			<div className={badge}>
+				<CloudIcon className='size-7' />
+			</div>
+		),
+	},
+	// Background stars
+	{
+		size: 700,
+		rotation: -134,
+		duration: '50s',
+		spin: true,
+		content: <SparkleIcon className='size-11 text-emerald-300/20' />,
+	},
+	{
+		size: 530,
+		rotation: 178,
+		duration: '46s',
+		spin: true,
+		content: (
+			<SparkleIcon className='size-10 animate-ping-star text-emerald-300/20' />
+		),
+	},
+	{
+		size: 590,
+		rotation: 98,
+		duration: '50s',
+		spin: true,
+		content: (
+			<StarIcon className='size-8 animate-ping-star text-emerald-300' />
+		),
+	},
+	{
+		size: 800,
+		rotation: -200,
+		duration: '60s',
+		spin: true,
+		content: (
+			<StarIcon className='size-14 animate-ping-star text-emerald-300' />
+		),
+	},
+	{
+		size: 520,
+		rotation: -41,
+		duration: '44s',
+		content: <div className={`size-2 ${dot}`} />,
+	},
+	{
+		size: 720,
+		rotation: 85,
+		duration: '56s',
+		content: <div className={`size-3 ${dot}`} />,
+	},
+];
 
 export const HeroSection = () => {
 	return (
-		<div
+		<section
 			id='home'
-			className='relative z-0 overflow-x-clip py-32 md:py-48 lg:py-60'
+			aria-labelledby='hero-title'
+			className='relative z-0 overflow-x-clip pb-24 pt-32 md:pb-36 md:pt-44 lg:pb-44 lg:pt-52'
 		>
-			{/* adding a mask gradient  */}
-			<div className='absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_70%,transparent)]'>
+			{/* Decorative background: hidden from screen readers and clicks */}
+			<div
+				aria-hidden='true'
+				className='pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_70%,transparent)]'
+			>
 				<div
 					className='absolute inset-0 -z-30 opacity-5'
 					style={{ backgroundImage: `url(${grainImage.src})` }}
 				></div>
-				{/* rings */}
 				<div className='hero-ring size-[620px]'></div>
 				<div className='hero-ring size-[820px]'></div>
 				<div className='hero-ring size-[1020px]'></div>
 				<div className='hero-ring size-[1220px]'></div>
-				{/* stars icons from heroOrbit */}
-				<HeroOrbit
-					size={629}
-					rotation={-14}
-					shouldOrbit
-					orbitDuration='60s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<Image src={venus} className='size-11' alt='Saturn' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={488}
-					rotation={-124}
-					shouldOrbit
-					orbitDuration='60s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<Image src={redPlanet} className='size-11' alt='Saturn' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={700}
-					rotation={-134}
-					shouldOrbit
-					orbitDuration='30s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<SparkleIcon className='size-11 text-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={430}
-					rotation={-14}
-					shouldOrbit
-					orbitDuration='30s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<SparkleIcon className='size-8 text-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={440}
-					rotation={79}
-					shouldOrbit
-					orbitDuration='32s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<SparkleIcon className='size-5 text-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={520}
-					rotation={-41}
-					shouldOrbit
-					orbitDuration='34s'
-				>
-					<div className='size-2 rounded-full bg-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={530}
-					rotation={178}
-					shouldOrbit
-					orbitDuration='36s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<SparkleIcon className='size-10 animate-ping-star text-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={550}
-					rotation={20}
-					shouldOrbit
-					orbitDuration='38s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<StarIcon className='size-12 animate-ping-star text-emerald-300' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={590}
-					rotation={98}
-					shouldOrbit
-					orbitDuration='40s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<StarIcon className='size-8 animate-ping-star text-emerald-300' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={650}
-					rotation={-5}
-					shouldOrbit
-					orbitDuration='42s'
-				>
-					<div className='size-2 animate-ping-star rounded-full bg-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={710}
-					rotation={144}
-					shouldOrbit
-					orbitDuration='44s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<SparkleIcon className='size-14 animate-ping-star text-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={720}
-					rotation={85}
-					shouldOrbit
-					orbitDuration='46s'
-				>
-					<div className='size-3 animate-ping-star rounded-full bg-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={500}
-					rotation={45}
-					shouldOrbit
-					orbitDuration='46s'
-				>
-					<div className='size-3 animate-ping-star rounded-full bg-emerald-300/20' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={700}
-					rotation={-52}
-					shouldOrbit
-					orbitDuration='48s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<StarIcon className='size-20 animate-ping-star text-emerald-300' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={800}
-					rotation={-200}
-					shouldOrbit
-					orbitDuration='48s'
-					shouldSpin
-					spinDuration='15s'
-				>
-					<StarIcon className='size-20 animate-ping-star text-emerald-300' />
-				</HeroOrbit>
-				<HeroOrbit
-					size={929}
-					rotation={120}
-					shouldOrbit
-					orbitDuration='280s'
-				>
-					<Image src={saturnIcon} className='size-16' alt='Saturn' />
-				</HeroOrbit>
+				{orbitItems.map((item, index) => (
+					<HeroOrbit
+						key={index}
+						size={item.size}
+						rotation={item.rotation}
+						shouldOrbit
+						orbitDuration={item.duration}
+						shouldSpin={item.spin}
+						spinDuration='15s'
+					>
+						{item.content}
+					</HeroOrbit>
+				))}
 			</div>
 
 			<div className='container'>
@@ -184,50 +167,56 @@ export const HeroSection = () => {
 					<Image
 						src={memojiImage}
 						className='size-[120px]'
-						alt='Memoji'
+						alt='Memoji of Helder working on a laptop'
+						priority
 					/>
-					<div className='inline-flex items-center gap-4 rounded-lg border-2 border-gray-800 bg-gray-950 px-4 py-1.5'>
-						<div className='relative size-2.5 rounded-full bg-green-500'>
-							<div className='absolute inset-0 animate-ping-large rounded-full bg-green-500'></div>
-						</div>
-						<div className='text-sm font-medium'>
-							Available for new projects
-						</div>
-					</div>
+					<p className='inline-flex items-center gap-3 rounded-lg border-2 border-gray-800 bg-gray-950 px-4 py-1.5 text-sm font-medium'>
+						<span
+							aria-hidden='true'
+							className='relative size-2.5 shrink-0 rounded-full bg-green-500'
+						>
+							<span className='absolute inset-0 animate-ping-large rounded-full bg-green-500'></span>
+						</span>
+						Open to service desk &amp; IT support roles
+					</p>
 				</div>
-				<div className='mx-auto max-w-lg'>
-					<h1 className='mt-8 text-center font-serif text-3xl tracking-wide md:text-5xl'>
-						Building exceptional user experiences
+				<div className='mx-auto max-w-2xl text-center'>
+					<p className='mt-8 font-semibold text-emerald-300'>
+						Hi, I’m Helder Balbino
+					</p>
+					<h1
+						id='hero-title'
+						className='mt-3 font-serif text-3xl tracking-wide md:text-5xl md:leading-tight'
+					>
+						Aspiring Service Desk Technician{' '}
+						<span className='text-white/50'>/</span> Cyber Security
+						Trainee
 					</h1>
-					<p className='mt-4 text-center text-white/60 md:text-lg'>
-						I specialize in transforming designs into functional,
-						high performing websites and web applications. Let's
-						discuss your project and see how I can help.
+					<p className='mx-auto mt-5 max-w-lg text-white/70 md:text-lg'>
+						I trained as a web developer with TechNative Digital in
+						2025. Now I’m on a Cyber Security Traineeship, learning
+						how to support people and keep their systems safe.
 					</p>
 				</div>
 				<div className='mt-8 flex flex-col items-center justify-center gap-4 md:flex-row'>
-					<a href='#projects' className='z-10'>
-						<button className='inline-flex h-12 items-center gap-2 rounded-xl border border-white/15 px-6 hover:bg-white hover:text-gray-900'>
-							<span className='font-semibold'>
-								Explore my work
-							</span>
-							<ArrowDown className='size-4' />
-						</button>
+					<a href='#learning' className='btn btn-primary'>
+						View my learning path
+						<ArrowDownIcon className='size-4' />
 					</a>
-
 					<a
 						href='https://www.linkedin.com/in/helder-balbino-18184a100/'
 						target='_blank'
 						rel='noopener noreferrer'
-						className='z-0'
+						className='btn btn-outline'
 					>
-						<button className='inline-flex h-12 items-center gap-2 rounded-xl border border-white bg-white px-6 text-gray-900'>
-							<span>👋🏽</span>
-							<span className='font-semibold'>Let's connect</span>
-						</button>
+						<span aria-hidden='true'>👋🏽</span>
+						Let’s connect
+						<span className='sr-only'>
+							on LinkedIn (opens in a new tab)
+						</span>
 					</a>
 				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
