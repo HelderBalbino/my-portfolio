@@ -8,6 +8,7 @@ import { LabsSection } from '@/sections/Labs';
 import { LearningPathSection } from '@/sections/LearningPath';
 import { ProjectsSection } from '@/sections/Projects';
 import { RoadmapSection } from '@/sections/Roadmap';
+import { SecurityCaseStudySection } from '@/sections/SecurityCaseStudy';
 import { SkillsSection } from '@/sections/Skills';
 import { TapeSection } from '@/sections/Tape';
 import { TestimonialsSection } from '@/sections/Testimonials';
@@ -24,6 +25,7 @@ export default function Home() {
 				<SkillsSection />
 				<ExplainItSimplySection />
 				<TapeSection />
+				<SecurityCaseStudySection />
 				<ProjectsSection />
 				<TestimonialsSection />
 				<AboutSection />
