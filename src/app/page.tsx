@@ -1,5 +1,6 @@
 import { AboutSection } from '@/sections/About';
 import { ContactSection } from '@/sections/Contact';
+import { ExplainItSimplySection } from '@/sections/ExplainItSimply';
 import { Footer } from '@/sections/Footer';
 import { Header } from '@/sections/Header';
 import { HeroSection } from '@/sections/Hero';
@@ -21,6 +22,7 @@ export default function Home() {
 				<LearningPathSection />
 				<LabsSection />
 				<SkillsSection />
+				<ExplainItSimplySection />
 				<TapeSection />
 				<ProjectsSection />
 				<TestimonialsSection />
