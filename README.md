@@ -1,8 +1,7 @@
-# Helder Balbino - Full Stack Developer 👨🏻‍💻
+# Helder Balbino - Aspiring Service Desk Technician
 
-Welcome to my portfolio! I'm a passionate full-stack developer specializing in
-modern web technologies, with a focus on creating exceptional user experiences
-and high-performing applications.
+Welcome to my portfolio! I'm a Cyber Security Trainee, open to service desk and
+IT support roles.
 
 ## 🚀 Live Portfolio
 
@@ -10,41 +9,57 @@ and high-performing applications.
 
 ## 👨🏻‍💻 About Me
 
-I'm a dedicated software developer who recently completed an intensive 16-week
-software development bootcamp at TechNative Digital. I specialize in
-transforming designs into functional, high-performing websites and web
-applications with a strong focus on user experience and modern development
-practices.
+I completed TechNative Digital's 16-week web development bootcamp in 2025. Now
+I'm on a Cyber Security Traineeship. My plan is to start on the service desk,
+then grow into security analysis.
 
-- 🔭 Currently working on: AI Startup Landing Page & Bartenders' Hub
-- 🌱 Learning: Advanced React patterns, TypeScript, and modern web technologies
-- 💬 Ask me about: JavaScript, React, Next.js, HTML5, CSS3, and responsive
-  design
+- 🌱 Studying now: CompTIA A+
+- 🔭 Looking for: my first service desk role
 - 📫 How to reach me:
   [helderbalbino@googlemail.com](mailto:helderbalbino@googlemail.com)
 - ⚡ Fun fact: I love mixology, hiking, and exploring new technologies!
 
-## 🛠️ Tech Stack
+## 🎓 Learning Path
 
-### Frontend
+| Course                       | Exam                | Status           |
+| ---------------------------- | ------------------- | ---------------- |
+| CompTIA Tech+                | FC0-U71             | Course completed |
+| CompTIA A+                   | 220-1201 & 220-1202 | Studying         |
+| CompTIA Network+             | N10-009             | Planned          |
+| CompTIA Security+            | SY0-701             | Planned          |
+| Cisco CCNA                   | 200-301 v1.1        | Planned          |
+| Microsoft Azure Fundamentals | AZ-900              | Planned          |
 
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/-Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![HTML5](https://img.shields.io/badge/-HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/-Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+"Course completed" means I've finished the training. It doesn't mean I've passed
+the exam.
 
-### Tools & Technologies
+## 🔒 How I Secured This Site
 
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/-VS_Code-007ACC?style=flat-square&logo=visual-studio-code&logoColor=white)
-![Vercel](https://img.shields.io/badge/-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/-Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
+- I upgraded Next.js and its dependencies, taking known package vulnerabilities
+  from 30 to 0
+- I set up a Content Security Policy with a new one-time code for each visit, so
+  injected scripts are blocked
+- I added security headers for HTTPS, file types, referrers and device
+  permissions
+- I configured weekly dependency checks with Dependabot, and added a
+  `security.txt` contact file
 
-## 🎯 Featured Projects
+## 🛠️ Built With
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 3 and Framer Motion, hosted on
+Vercel.
+
+To run it on your own computer:
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. Courses and labs are listed in
+`src/data/learning.ts`.
+
+## 🎯 Previous Web Development Projects
 
 ### 🎵 [Mixtapemagic](https://mixtapemagic.netlify.app/)
 
@@ -86,43 +101,36 @@ practices.
 
 ## 🏆 What People Say About Me
 
-> _"Helder has been a pleasure to work with. He consistently demonstrated his
-> development skills, particularly in HTML, CSS, JavaScript, and React. He's
-> personable, collaborative, and easy to get on with."_ > **Pete Goodman**
+> _"His dedication has been nothing short of impressive. Balancing a full-time
+> job while attending a demanding boot camp is no small feat."_
+>
+> **Natalie Porter, Director of Employee Experience at NTT DATA**
 
-> _"I had the pleasure of working with Helder during the Tech Native Digital Web
-> Development Bootcamp. He is easy-going, communicative, and a great team
-> player."_ > **Natalie Porter, Director of Employee Experience at NTT Data**
+> _"He is easy-going, communicative, and a great team player."_
+>
+> **Kamila Wilczynska, Web Developer at GB News**
+
+> _"He's personable, collaborative, and easy to get on with."_
+>
+> **Pete Goodman**
 
 > _"His positivity is infectious, his curiosity for learning is inspiring, and
-> he fits seamlessly into any team. Beyond that, he's a strong coder with a
-> genuine interest in exploring different solutions to problems."_ > **Elyas
-> Faiq, Software Engineering at Certn**
+> he fits seamlessly into any team."_
+>
+> **Elyas Faiq, Software Engineering at Certn**
 
-## 🎓 Education & Certification
+## 🎓 Previous Training
 
-- **TechNative Digital Web Development Bootcamp** (2025)
-    - 16-week intensive program
-    - Focus on modern web development technologies
-    - Collaborative project development
-
-## 📈 Current Focus
-
-I'm currently focused on:
-
-- 🚀 Building modern web applications with Next.js and TypeScript
-- 🎨 Creating beautiful, responsive user interfaces
-- 🔧 Learning advanced React patterns and state management
-- 🌐 Exploring full-stack development opportunities
+- **TechNative Digital Web Development Bootcamp** (2025), a 16-week intensive
+  program
 
 ## 📞 Let's Connect
 
-I'm always open to discussing new opportunities, collaborations, or just having
-a chat about technology!
+Hiring for service desk or IT support? I'd love to hear from you.
 
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/helder-balbino-18184a100/)
 [![Email](https://img.shields.io/badge/-Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:helderbalbino@googlemail.com)
-[![Portfolio](https://img.shields.io/badge/-Portfolio-000000?style=flat-square&logo=vercel&logoColor=white)](https://helderbalbino-portfolio.vercel.app)
+[![Portfolio](https://img.shields.io/badge/-Portfolio-000000?style=flat-square&logo=vercel&logoColor=white)](https://www.helderbalbino.com/)
 
 ---
 
