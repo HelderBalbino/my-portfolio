@@ -2,30 +2,29 @@ import { StarIcon } from '@/components/icons';
 import { Fragment } from 'react';
 
 const words = [
-	'Accessible',
-	'Secure',
-	'Interactive',
-	'Scalable',
-	'User-friendly',
-	'Responsive',
-	'Maintainable',
-	'Search Optimized',
-	'Usable',
-	'Reliable',
-	'Optimized',
-	'Innovative',
-	'Intuitive',
-	'Efficient',
+	'Troubleshooting',
+	'Networking',
+	'Security',
+	'Customer support',
+	'Active Directory',
+	'Windows',
+	'Linux',
+	'Cloud',
+	'Ticketing',
+	'Phishing awareness',
+	'Least privilege',
+	'Documentation',
 ];
 
 export const TapeSection = () => {
 	return (
-		<div className='overflow-x-clip py-16 lg:py-24'>
+		// Decorative: these words all appear as real text in other sections
+		<div aria-hidden='true' className='overflow-x-clip py-16 lg:py-24'>
 			<div className='-mx-1 -rotate-3 bg-gradient-to-r from-emerald-300 to-sky-400'>
 				<div className='flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]'>
-					<div className='flex flex-none animate-move-left gap-4 py-3 pr-4 [animation-duration:33s]'>
-						{[...new Array(2)].fill(0).map((_, index) => (
-							<Fragment key={index}>
+					<div className='flex flex-none animate-move-left gap-4 py-3 pr-4 [animation-duration:45s]'>
+						{[0, 1].map((copy) => (
+							<Fragment key={copy}>
 								{words.map((word) => (
 									<div
 										key={word}

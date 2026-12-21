@@ -16,7 +16,7 @@
 
 @layer components {
 	.nav-item {
-		@apply rounded-full px-2.5 py-1.5 text-xs font-semibold text-white/80 transition duration-300 hover:bg-white hover:text-gray-900 sm:px-3 md:px-4 md:text-sm;
+		@apply rounded-full px-1.5 py-1.5 text-xs font-semibold text-white/80 transition duration-300 hover:bg-white hover:text-gray-900 sm:px-2.5 md:px-4 md:text-sm;
 	}
 
 	.hero-ring {

@@ -27,15 +27,14 @@ export const AboutSection = () => {
 							<p>
 								In 2025 I completed TechNative Digital’s 16-week
 								web development bootcamp while working full
-								time. I enjoyed the building, but I kept being
-								drawn to how systems work underneath and how
-								they’re kept safe.
+								time, building projects on my own and as part of
+								a team.
 							</p>
 							<p>
-								Now I’m on a Cyber Security Traineeship, and
-								looking for a first service desk role where I
-								can help people, solve problems and keep
-								learning.
+								Now I’m on a Cyber Security Traineeship,
+								studying IT support, networking, security and
+								cloud. My next step is a first service desk
+								role.
 							</p>
 						</div>
 					</Card>

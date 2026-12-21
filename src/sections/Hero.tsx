@@ -167,7 +167,7 @@ export const HeroSection = () => {
 					<Image
 						src={memojiImage}
 						className='size-[120px]'
-						alt='Memoji of Helder working on a laptop'
+						alt='Cartoon of Helder as an astronaut holding a flag'
 						priority
 					/>
 					<p className='inline-flex items-center gap-3 rounded-lg border-2 border-gray-800 bg-gray-950 px-4 py-1.5 text-sm font-medium'>
@@ -180,7 +180,7 @@ export const HeroSection = () => {
 						Open to service desk &amp; IT support roles
 					</p>
 				</div>
-				<div className='mx-auto max-w-2xl text-center'>
+				<div className='mx-auto max-w-3xl text-center'>
 					<p className='mt-8 font-semibold text-emerald-300'>
 						Hi, I’m Helder Balbino
 					</p>
@@ -188,9 +188,11 @@ export const HeroSection = () => {
 						id='hero-title'
 						className='mt-3 font-serif text-3xl tracking-wide md:text-5xl md:leading-tight'
 					>
-						Aspiring Service Desk Technician{' '}
-						<span className='text-white/50'>/</span> Cyber Security
-						Trainee
+						Aspiring Service Desk Technician
+						<span className='sr-only'> and </span>
+						<span className='block bg-gradient-to-r from-emerald-300 to-sky-400 bg-clip-text text-transparent'>
+							Cyber Security Trainee
+						</span>
 					</h1>
 					<p className='mx-auto mt-5 max-w-lg text-white/70 md:text-lg'>
 						I trained as a web developer with TechNative Digital in

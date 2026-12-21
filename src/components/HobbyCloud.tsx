@@ -1,6 +1,5 @@
 'use client';
 import { MotionConfig, motion } from 'framer-motion';
-import { useRef } from 'react';
 
 const hobbies = [
 	{ title: 'Reading', emoji: '📚' },
@@ -22,19 +21,15 @@ const hobbies = [
 ];
 
 export const HobbyCloud = () => {
-	const constraintRef = useRef<HTMLUListElement>(null);
 	return (
 		<MotionConfig reducedMotion='user'>
-			<ul
-				ref={constraintRef}
-				className='mt-6 flex flex-wrap gap-3 hover:cursor-grab active:cursor-grabbing'
-			>
+			<ul className='mt-6 flex flex-wrap gap-3 hover:cursor-grab active:cursor-grabbing'>
 				{hobbies.map((hobby) => (
 					<motion.li
 						key={hobby.title}
 						className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 px-3 py-1'
 						drag
-						dragConstraints={constraintRef}
+						dragSnapToOrigin
 						dragElastic={0.2}
 						whileHover={{ scale: 1.1 }}
 					>

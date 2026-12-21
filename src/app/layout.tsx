@@ -11,10 +11,24 @@ const calistoga = Calistoga({
 	weight: ['400'],
 });
 
+const title = 'Helder Balbino | Aspiring Service Desk Technician';
+const description =
+	'Helder Balbino is a Cyber Security Trainee studying CompTIA, Cisco and Microsoft certifications, and is open to service desk and IT support roles.';
+
 export const metadata: Metadata = {
-	title: 'Helder Balbino Portfolio',
-	description:
-		'Created with React, TypeScript, Tailwind CSS, Next.js, and Love',
+	metadataBase: new URL('https://www.helderbalbino.com'),
+	title,
+	description,
+	alternates: { canonical: '/' },
+	openGraph: {
+		title,
+		description,
+		url: '/',
+		siteName: 'Helder Balbino',
+		locale: 'en_GB',
+		type: 'website',
+	},
+	twitter: { card: 'summary', title, description },
 };
 
 export default function RootLayout({
@@ -23,7 +37,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang='en'>
+		<html lang='en-GB' data-scroll-behavior='smooth'>
 			<body
 				className={twMerge(
 					inter.variable,

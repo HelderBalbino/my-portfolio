@@ -1,148 +1,165 @@
-import { ArrowUpRightIcon } from '@/components/icons';
-import { CheckCircleIcon } from '@/components/icons';
 import aiStartupLandingPage from '@/assets/images/ai-startup-landing-page.png';
 import bartendersHubLandingPage from '@/assets/images/bartendersHubLandingPage.png';
-import darkSaasLandingPage from '@/assets/images/dark-saas-landing-page.png';
-import lightSaasLandingPage from '@/assets/images/light-saas-landing-page.png';
+import mixtapeMagic from '@/assets/images/dark-saas-landing-page.png';
+import movieSearchApp from '@/assets/images/light-saas-landing-page.png';
+import { ArrowUpRightIcon } from '@/components/icons';
 import { SectionHeader } from '@/components/SectionHeader';
+import { StatusPill } from '@/components/StatusPill';
 import { Card } from '@/components/card';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 
-const portfolioProjects = [
+type Project = {
+	company: string;
+	year: string;
+	title: string;
+	results: string[];
+	inProgress?: boolean;
+	link?: string;
+	github?: string;
+	image: StaticImageData;
+	alt: string;
+};
+
+const projects: Project[] = [
 	{
 		company: 'TechNative',
 		year: '2025',
 		title: 'Mixtapemagic',
 		results: [
-			{
-				title: 'Implemented Dynamic UI Components',
-			},
-			{ title: 'User Authentication' },
-			{ title: ' Fully Responsive' },
+			'Dynamic UI components',
+			'User authentication',
+			'Fully responsive',
 		],
 		link: 'https://mixtapemagic.netlify.app/',
 		github: 'https://github.com/technative-academy/Mixtape-Magic',
-		image: darkSaasLandingPage,
+		image: mixtapeMagic,
+		alt: 'Mixtapemagic home page showing a grid of music playlists',
 	},
 	{
 		company: 'TechNative',
 		year: '2025',
 		title: 'Movie Search App',
-		results: [
-			{ title: 'Dynamic content' },
-			{ title: 'API Integration' },
-			{ title: 'Fully Responsive' },
-		],
+		results: ['Dynamic content', 'API integration', 'Fully responsive'],
 		link: 'https://helderbalbino.github.io/Movie-search-app/',
 		github: 'https://github.com/helderbalbino/Movie-search-app',
-		image: lightSaasLandingPage,
+		image: movieSearchApp,
+		alt: 'Movie Search App showing film posters and ratings for a search',
 	},
 	{
 		company: 'TechNative',
 		year: '2025',
 		title: 'AI Startup Landing Page',
-		results: [
-			{ title: 'Currently in Progress' },
-			{ title: '' },
-			{ title: '' },
-		],
-		link: '',
+		results: [],
+		inProgress: true,
 		image: aiStartupLandingPage,
+		alt: 'Landing page for an AI SEO product with a purple planet design',
 	},
 	{
-		company: 'Personal Project',
+		company: 'Personal project',
 		year: '2025',
-		title: "Bartenders' Hub",
-		results: [
-			{ title: 'Currently in Progress' },
-			{ title: '' },
-			{ title: '' },
-		],
+		title: 'Bartenders’ Hub',
+		results: [],
+		inProgress: true,
 		link: 'https://bartendershub.vercel.app/',
 		github: 'https://github.com/HelderBalbino/BartendersHub',
 		image: bartendersHubLandingPage,
+		alt: 'Bartenders’ Hub home page with a glass of whisky above the title',
 	},
 ];
 
 export const ProjectsSection = () => {
 	return (
-		<section id='projects' className='pb-16 sm:py-16 lg:py-24'>
+		<section
+			id='projects'
+			aria-labelledby='projects-title'
+			className='py-16 lg:py-24'
+		>
 			<div className='container'>
 				<SectionHeader
-					title='Real-world results'
-					eyebrow='Featured Projects'
-					description='See how I transformed concepts into engaging digital
-					experiences'
+					id='projects-title'
+					eyebrow='Previous work'
+					title='Web development projects'
+					description='Built during and after my bootcamp. They taught me to break problems down, work in a team and see things through.'
 				/>
-				<div className='mt-10 flex flex-col gap-24 md:mt-20'>
-					{portfolioProjects.map((project, projectIndex) => (
-						<Card
-							key={project.title}
-							className='sticky px-8 pb-0 pt-8 md:px-10 md:pt-12 lg:px-20 lg:pt-16'
-							style={{
-								top: `calc(64px + ${projectIndex * 30}px)`,
-							}}
-						>
-							<div className='lg:grid lg:grid-cols-2 lg:gap-16'>
-								<div className='lg:pb-16'>
-									<div className='inline-flex gap-2 bg-gradient-to-r from-emerald-300 to-sky-400 bg-clip-text text-sm font-bold uppercase tracking-widest text-transparent'>
-										<span>{project.company}</span>
-										<span>&bull;</span>
-										<span>{project.year}</span>
+				<ul className='mt-12 grid gap-6 md:mt-16 md:grid-cols-2'>
+					{projects.map((project) => (
+						<li key={project.title}>
+							<Card className='flex h-full flex-col p-0'>
+								<Image
+									src={project.image}
+									alt={project.alt}
+									sizes='(min-width: 1200px) 480px, (min-width: 768px) 50vw, 100vw'
+									className='aspect-video w-full object-cover object-top'
+								/>
+								<div className='flex flex-1 flex-col p-6'>
+									<div className='flex items-start justify-between gap-4'>
+										<p className='text-sm font-semibold text-emerald-300'>
+											{project.company}, {project.year}
+										</p>
+										{project.inProgress && (
+											<StatusPill status='in-progress' />
+										)}
 									</div>
-
-									<h3 className='mt-2 font-serif text-2xl md:mt-5 md:text-4xl'>
+									<h3 className='mt-2 font-serif text-2xl'>
 										{project.title}
 									</h3>
-									<hr className='mt-4 border-t-2 border-white/5 md:mt-5' />
-									<ul className='mt-4 flex flex-col gap-4'>
-										{project.results.map(
-											(result, index) => (
+									{project.results.length > 0 && (
+										<ul className='mt-4 flex flex-wrap gap-2'>
+											{project.results.map((result) => (
 												<li
-													key={index}
-													className='flex gap-2 text-sm text-white/50 md:text-base'
+													key={result}
+													className='rounded-lg bg-white/5 px-3 py-1 text-sm text-white/80'
 												>
-													<CheckCircleIcon className='size-5 text-emerald-300 md:size-6' />
-													<span>{result.title}</span>
+													{result}
 												</li>
-											),
-										)}
-									</ul>
-									<div className='mt-8 flex flex-col gap-4 md:flex-row'>
-										<a
-											href={project.link}
-											target='_blank'
-											rel='noopener noreferrer'
-										>
-											<button className='inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 font-semibold text-gray-950 md:w-auto'>
-												<span>Live Site</span>
-												<ArrowUpRightIcon className='size-4' />
-											</button>
-										</a>
-										<a
-											href={project.github}
-											target='_blank'
-											rel='noopener noreferrer'
-										>
-											<button className='inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white px-6 font-semibold text-white hover:bg-white hover:text-gray-900 md:w-auto'>
-												<span>View on GitHub</span>
-												<ArrowUpRightIcon className='size-4' />
-											</button>
-										</a>
-									</div>
+											))}
+										</ul>
+									)}
+									{(project.link || project.github) && (
+										<div className='mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6'>
+											{project.link && (
+												<ProjectLink
+													href={project.link}
+													label='Live site'
+													project={project.title}
+												/>
+											)}
+											{project.github && (
+												<ProjectLink
+													href={project.github}
+													label='View on GitHub'
+													project={project.title}
+												/>
+											)}
+										</div>
+									)}
 								</div>
-								<div className='relative'>
-									<Image
-										src={project.image}
-										alt={project.title}
-										className='-mb-4 mt-8 md:-mb-0 lg:absolute lg:mt-0 lg:h-full lg:w-auto lg:max-w-none'
-									/>
-								</div>
-							</div>
-						</Card>
+							</Card>
+						</li>
 					))}
-				</div>
+				</ul>
 			</div>
 		</section>
 	);
 };
+
+const ProjectLink = ({
+	href,
+	label,
+	project,
+}: {
+	href: string;
+	label: string;
+	project: string;
+}) => (
+	<a
+		href={href}
+		target='_blank'
+		rel='noopener noreferrer'
+		className='inline-flex items-center gap-1.5 py-1 font-semibold underline-offset-4 hover:text-emerald-300 hover:underline'
+	>
+		{label}
+		<span className='sr-only'>for {project} (opens in a new tab)</span>
+		<ArrowUpRightIcon className='size-4' />
+	</a>
+);
