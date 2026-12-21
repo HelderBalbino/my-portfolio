@@ -1,4 +1,0 @@
-Contact: mailto:helderbalbino@googlemail.com
-Expires: 2027-12-20T00:00:00.000Z
-Preferred-Languages: en
-Canonical: https://www.helderbalbino.com/.well-known/security.txt
