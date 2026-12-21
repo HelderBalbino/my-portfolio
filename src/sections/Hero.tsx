@@ -1,6 +1,6 @@
-import ArrowDown from '@/assets/icons/arrow-down.svg';
-import SparkleIcon from '@/assets/icons/sparkle.svg';
-import StarIcon from '@/assets/icons/star.svg';
+import { ArrowDownIcon as ArrowDown } from '@/components/icons';
+import { SparkleIcon } from '@/components/icons';
+import { StarIcon } from '@/components/icons';
 import grainImage from '@/assets/images/grain.jpg';
 import memojiImage from '@/assets/images/memoji-computer.png';
 import redPlanet from '@/assets/images/redPlanet.png';

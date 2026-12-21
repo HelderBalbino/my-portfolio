@@ -1,4 +1,4 @@
-import StarIcon from '@/assets/icons/star.svg';
+import { StarIcon } from '@/components/icons';
 import { twMerge } from 'tailwind-merge';
 
 export const CardHeader = ({

@@ -1,4 +1,4 @@
-import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
+import { ArrowUpRightIcon } from '@/components/icons';
 import grainImage from '@/assets/images/grain.jpg';
 
 export const ContactSection = () => {

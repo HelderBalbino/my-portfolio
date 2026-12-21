@@ -1,5 +1,5 @@
-import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
-import CheckCircleIcon from '@/assets/icons/check-circle.svg';
+import { ArrowUpRightIcon } from '@/components/icons';
+import { CheckCircleIcon } from '@/components/icons';
 import aiStartupLandingPage from '@/assets/images/ai-startup-landing-page.png';
 import bartendersHubLandingPage from '@/assets/images/bartendersHubLandingPage.png';
 import darkSaasLandingPage from '@/assets/images/dark-saas-landing-page.png';

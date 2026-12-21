@@ -16,7 +16,7 @@ Tailwind CSS with proper integration.
 - Semicolons enabled
 - Tailwind CSS class sorting via `prettier-plugin-tailwindcss`
 
-### ESLint Integration (`.eslintrc.json`)
+### ESLint Integration (`eslint.config.mjs`)
 
 - Next.js core web vitals rules
 - Prettier integration to avoid conflicts
