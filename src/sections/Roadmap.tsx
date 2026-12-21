@@ -4,7 +4,7 @@ import { courses } from '@/data/learning';
 import { roadmap } from '@/data/roadmap';
 import { twMerge } from 'tailwind-merge';
 
-const currentCourse = courses.find((course) => course.status === 'in-progress');
+const currentCourse = courses.find((course) => course.status === 'studying');
 
 export const RoadmapSection = () => {
 	return (
@@ -71,7 +71,7 @@ const CourseSteps = () => (
 	<ul className='mt-4 space-y-2 text-sm'>
 		{courses.map((course) => {
 			const isCurrent = course === currentCourse;
-			const isDone = course.status === 'completed';
+			const isDone = !['planned', 'studying'].includes(course.status);
 			return (
 				<li key={course.examCode} className='flex items-center gap-2'>
 					<span

@@ -1,14 +1,26 @@
 // Edit this file to update your courses and labs.
 //
-// Started a course?   Change status: 'up-next'      ->  status: 'in-progress'
-// Finished a course?  Change status: 'in-progress'  ->  status: 'completed'
-// Finished some labs? Change that lab group's status the same way.
-// Passed the exam?    Change certified: false       ->  certified: true
+// Each course sits on one step of this ladder. Move it up as you go:
+//   'planned'      not started yet
+//   'studying'     working through the course
+//   'completed'    finished the course, exam not passed yet
+//   'exam-booked'  official exam has a date
+//   'certified'    official exam passed (add your Credly link as verifyUrl)
 //
-// These are separate on purpose: finishing a course is not the same as
-// passing the exam, and recruiters may check.
+// Finishing a course is not the same as passing the exam, so only use
+// 'certified' once you have. Recruiters may check.
+//
+// Finished some labs? Change that lab group's status to 'completed'.
 
-export type CourseStatus = 'up-next' | 'in-progress' | 'completed';
+export const courseStages = [
+	'planned',
+	'studying',
+	'completed',
+	'exam-booked',
+	'certified',
+] as const;
+
+export type CourseStatus = (typeof courseStages)[number];
 
 export type Course = {
 	vendor: string;
@@ -16,9 +28,13 @@ export type Course = {
 	examCode: string;
 	topics: string[];
 	status: CourseStatus;
-	/** Only true once the official exam has been passed. */
-	certified: boolean;
-	/** Who ran the course, and what it included. */
+	/** Optional, shown while studying. For example 'Module 4 of 7'. */
+	progress?: string;
+	/** Optional: what you can do now, in plain words. */
+	canDo?: string[];
+	/** Optional Credly link. Only shown once status is 'certified'. */
+	verifyUrl?: string;
+	/** Who runs the course, and what it includes. */
 	provider?: string;
 	courseContent?: string;
 };
@@ -40,9 +56,13 @@ export const courses: Course[] = [
 			'Security, data and software basics',
 		],
 		status: 'completed',
-		certified: false,
 		provider: 'IT CareerSwitch',
 		courseContent: '10 modules, 51 lessons',
+		canDo: [
+			'Explain core IT, networking and security ideas',
+			'Work through a problem with a structured troubleshooting method',
+			'Browse the web and handle data securely',
+		],
 	},
 	{
 		vendor: 'CompTIA',
@@ -53,8 +73,7 @@ export const courses: Course[] = [
 			'Windows, macOS and Linux',
 			'Security and operational procedures',
 		],
-		status: 'in-progress',
-		certified: false,
+		status: 'studying',
 		provider: 'IT CareerSwitch',
 		courseContent: '7 modules, 96 lessons, 15 labs',
 	},
@@ -67,8 +86,7 @@ export const courses: Course[] = [
 			'Switching, routing and wireless',
 			'Network troubleshooting',
 		],
-		status: 'up-next',
-		certified: false,
+		status: 'planned',
 	},
 	{
 		vendor: 'CompTIA',
@@ -79,8 +97,7 @@ export const courses: Course[] = [
 			'Security architecture',
 			'Security operations',
 		],
-		status: 'up-next',
-		certified: false,
+		status: 'planned',
 	},
 	{
 		vendor: 'Cisco',
@@ -91,8 +108,7 @@ export const courses: Course[] = [
 			'IP connectivity and routing',
 			'Security fundamentals',
 		],
-		status: 'up-next',
-		certified: false,
+		status: 'planned',
 	},
 	{
 		vendor: 'Microsoft',
@@ -103,8 +119,7 @@ export const courses: Course[] = [
 			'Azure architecture and services',
 			'Management and governance',
 		],
-		status: 'up-next',
-		certified: false,
+		status: 'planned',
 	},
 ];
 

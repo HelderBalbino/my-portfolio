@@ -1,20 +1,35 @@
 import { twMerge } from 'tailwind-merge';
 
-const complete = 'border-emerald-300/40 bg-emerald-300/10 text-emerald-300';
-const neutral = 'border-white/20 bg-white/5 text-white/80';
-
 const styles = {
-	planned: { label: 'Planned', className: neutral },
-	'up-next': { label: 'Up next', className: neutral },
+	// Course ladder, in order
+	planned: {
+		label: 'Planned',
+		className: 'border-white/20 bg-white/5 text-white/80',
+	},
+	studying: {
+		label: 'Studying',
+		className: 'border-sky-400/40 bg-sky-400/10 text-sky-300',
+	},
+	completed: {
+		label: 'Course completed',
+		className: 'border-emerald-300/40 bg-emerald-300/10 text-emerald-300',
+	},
+	'exam-booked': {
+		label: 'Exam booked',
+		className: 'border-amber-300/40 bg-amber-300/10 text-amber-200',
+	},
+	certified: {
+		label: 'Certified',
+		className: 'border-emerald-300 bg-emerald-300 text-gray-950',
+	},
+	// Labs and projects
 	'in-progress': {
 		label: 'In progress',
 		className: 'border-sky-400/40 bg-sky-400/10 text-sky-300',
 	},
-	completed: { label: 'Course completed', className: complete },
-	'labs-completed': { label: 'Completed', className: complete },
-	certified: {
-		label: 'Certified',
-		className: 'border-emerald-300 bg-emerald-300 text-gray-950',
+	'labs-completed': {
+		label: 'Completed',
+		className: 'border-emerald-300/40 bg-emerald-300/10 text-emerald-300',
 	},
 };
 
