@@ -6,6 +6,7 @@ import { HeroSection } from '@/sections/Hero';
 import { LabsSection } from '@/sections/Labs';
 import { LearningPathSection } from '@/sections/LearningPath';
 import { ProjectsSection } from '@/sections/Projects';
+import { RoadmapSection } from '@/sections/Roadmap';
 import { SkillsSection } from '@/sections/Skills';
 import { TapeSection } from '@/sections/Tape';
 import { TestimonialsSection } from '@/sections/Testimonials';
@@ -16,6 +17,7 @@ export default function Home() {
 			<Header />
 			<main id='main' tabIndex={-1} className='outline-none'>
 				<HeroSection />
+				<RoadmapSection />
 				<LearningPathSection />
 				<LabsSection />
 				<SkillsSection />
